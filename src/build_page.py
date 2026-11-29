@@ -1,7 +1,7 @@
 """
 Génère une page web interactive à partir des résultats du pipeline.
 
-Sortie : docs/index.html — fichier autonome, publiable sur GitHub Pages.
+Sortie : docs/index.html, un fichier autonome publiable sur GitHub Pages.
 
 Dépendance supplémentaire : pip install plotly
 """
@@ -352,7 +352,7 @@ GABARIT = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Détectabilité d'une perturbation portuaire — réseau maritime 2002</title>
+<title>Détectabilité d'une perturbation portuaire, réseau maritime 2002</title>
 <style>
   :root {{
     --texte: #1a1a1a;
@@ -431,7 +431,7 @@ GABARIT = """<!doctype html>
   <h1>Détectabilité d'une perturbation portuaire<br>dans un réseau maritime temporel</h1>
   <p class="sous-titre">Le lock-out des ports de la côte ouest américaine, octobre 2002</p>
   <p class="meta">
-    Stage de recherche — LIP6, équipe ComplexNetworks · Mohamed Ouraghene<br>
+    Stage de recherche au LIP6, équipe ComplexNetworks · Mohamed Ouraghene<br>
     <a href="{lien_depot}">Code et rapport sur GitHub</a>
   </p>
 </header>
@@ -448,13 +448,13 @@ GABARIT = """<!doctype html>
   fédérale invoquant le Taft-Hartley Act.
 </p>
 <p>
-  Le trafic maritime est ici modélisé comme un <em>flot de liens</em> : un trajet entre
-  deux ports n'existe pas en permanence, mais sur l'intervalle qui sépare le départ de
-  l'arrivée. Sur les 877 000 mouvements enregistrés en 2002, la question est de savoir
-  à quelle échelle d'observation cet événement devient visible.
+  J'ai modélisé le trafic comme un <em>flot de liens</em> : un trajet entre deux ports
+  n'existe pas en permanence, seulement sur l'intervalle qui sépare le départ de
+  l'arrivée. Restait à savoir, sur les 877 000 mouvements enregistrés en 2002, à partir
+  de quelle échelle d'observation la fermeture devient visible.
 </p>
 
-<span class="etape">Échelle 1 — le réseau mondial</span>
+<span class="etape">Échelle 1 : le réseau mondial</span>
 <h2>Les métriques globales ne voient rien</h2>
 <p>
   La densité temporelle δ(t) compte les liens actifs à chaque instant. Elle ne marque
@@ -464,22 +464,25 @@ GABARIT = """<!doctype html>
 <div class="figure">{fig_densite}</div>
 
 <p>
-  La connexité ne réagit pas davantage. Sur les {nb_fenetres} fenêtres de quatorze jours
-  intégralement collectées — les seules représentées ici, une fenêtre à cheval sur une
-  frontière de collecte produisant un graphe artificiellement fragmenté — la plus grande
-  composante rassemble toujours au moins {min_geante} % des nœuds. Celle qui couvre
-  intégralement le lock-out atteint 100 %, soit la valeur maximale de l'année.
+  La connexité ne réagit pas davantage. Je ne garde ici que les {nb_fenetres} fenêtres de
+  quatorze jours dont tous les jours sont collectés, car une fenêtre à cheval sur une
+  frontière de collecte contient moins de liens et donne un graphe artificiellement
+  fragmenté. Sur ces fenêtres, la plus grande composante rassemble toujours au moins
+  {min_geante} % des nœuds, et celle qui couvre le lock-out atteint 100 %, la valeur
+  maximale de l'année.
 </p>
 <div class="figure">{fig_composantes}</div>
 
 <div class="transition">
-  Ces deux résultats négatifs ne signifient pas que la perturbation n'a pas eu lieu,
-  mais que l'échelle d'observation est inadaptée. Les ports concernés représentent
-  environ <strong>1 % du trafic mondial enregistré</strong> : fermer 29 terminaux ne
-  déconnecte pas le graphe mondial, et l'effet se dilue dans toute métrique agrégée.
+  Ces deux résultats négatifs ne disent pas que la perturbation n'a pas eu lieu. Ils
+  disent que l'échelle d'observation est inadaptée. Les ports concernés pèsent environ
+  <strong>1 % du trafic mondial enregistré</strong>, et la connexité mesure l'existence
+  d'un chemin, pas sa capacité : il suffit d'un seul navire pour relier deux zones, si
+  bien que fermer 29 terminaux ne supprime presque jamais le dernier lien d'une paire
+  de ports.
 </div>
 
-<span class="etape">Échelle 2 — les ports touchés</span>
+<span class="etape">Échelle 2 : les ports touchés</span>
 <h2>Le signal apparaît en analyse localisée</h2>
 <p>
   On mesure la part du trafic mondial captée chaque jour par les neuf principaux ports
@@ -488,14 +491,14 @@ GABARIT = """<!doctype html>
   la courbe.
 </p>
 <p>
-  La part recule progressivement à partir du 27 septembre, atteint son minimum le
-  8 octobre — jour de l'injonction fédérale — puis revient au régime normal dès la
-  réouverture, avec un dépassement les jours suivants qui correspond au rattrapage des
-  navires accumulés au mouillage.
+  La part recule progressivement à partir du 27 septembre et atteint son minimum le
+  8 octobre, jour de l'injonction fédérale. Elle revient au régime normal dès la
+  réouverture, puis le dépasse pendant quelques jours : c'est le rattrapage des navires
+  accumulés au mouillage.
 </p>
 <div class="figure">{fig_signal}</div>
 
-<span class="etape">Échelle 3 — la direction des flux</span>
+<span class="etape">Échelle 3 : la direction des flux</span>
 <h2>Départs et arrivées révèlent le mécanisme</h2>
 <p>
   En régime normal, les deux flux s'équilibrent : 41,0 arrivées et 38,8 départs par
@@ -504,30 +507,30 @@ GABARIT = """<!doctype html>
 </p>
 <p>
   L'écart s'explique physiquement. La fermeture empêche immédiatement tout
-  appareillage : un navire à quai ne peut plus être chargé ni repartir. En revanche,
-  les navires déjà en mer — partis d'Asie une à deux semaines plus tôt — poursuivent
-  leur route et continuent d'accoster. Le flux entrant ne décroît que progressivement,
-  à mesure que les départs amont se tarissent.
+  appareillage, puisqu'un navire à quai ne peut plus être chargé. Les navires déjà en
+  mer, partis d'Asie une à deux semaines plus tôt, poursuivent eux leur route et
+  continuent d'accoster. Le flux entrant ne décroît que progressivement, à mesure que
+  les départs amont se tarissent.
 </p>
 <div class="figure">{fig_flux}</div>
 
 <div class="transition">
-  <strong>Ce que mesure cette asymétrie.</strong> Elle ne décrit pas seulement
-  l'ampleur de la perturbation, mais son mode de propagation dans le réseau — le délai
-  entre le blocage à la source et son effet sur les flux entrants.
+  Cette asymétrie ne mesure pas l'ampleur de la perturbation, elle révèle son mode de
+  propagation : le délai entre le blocage à la source et son effet sur les flux
+  entrants.
 </div>
 
 <h2>Validation</h2>
 <p>
   Deux vérifications encadrent ce résultat. Un <strong>groupe témoin</strong> de
   terminaux pétroliers de la même région, non couverts par le conflit, ne présente
-  aucune baisse — ce qui écarte l'hypothèse d'un artefact de collecte régional. Et un
+  aucune baisse, ce qui écarte l'hypothèse d'un artefact de collecte régional. Un
   <strong>test de robustesse</strong> sur cinq définitions du périmètre, de 5 à 48
-  ports, produit systématiquement un recul compris entre 23 % et 33 %.
+  ports, donne systématiquement un recul compris entre 23 % et 33 %.
 </p>
 
 <footer>
-  Pipeline en Python (pandas, SciPy, NetworkX) — nettoyage, clustering spatial,
+  Pipeline en Python (pandas, SciPy, NetworkX) : nettoyage, clustering spatial,
   reconstruction du flot de liens et analyse d'impact.
   Les données, de source commerciale, ne sont pas redistribuables.<br>
   <a href="{lien_depot}">Dépôt, rapport complet et limites méthodologiques</a>
